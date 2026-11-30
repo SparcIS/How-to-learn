@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Интересные техники и принципы эффективного обучения которые помогут лучше учится.">
+  <meta name="description" content="Техники и принципы эффективного обучения, которые помогут лучше учиться.">
   <meta name="keywords" content="техники обучения, принципы обучения, Джош Кауфман">
   <meta name="author" content="Игорь Сташок">
   <link rel="stylesheet" href="./styles/index.css">
@@ -11,18 +11,28 @@
 </head>
 <body>
   <div class="page">
-    <!-- Шапка -->
-    <header class="header">
-      <img src="./images/logo.svg" alt="Яндекс Практикум" class="logo logo_place_header">
-      <h1 class="header__title">Научиться учиться</h1>
-      <p class="header__subtitle">Какие современные и эффективные подходы к обучению вы можете использовать в своей
-        жизни? <a href="#" class="header__link">Узнать &#8594;</a>
-      </p>
-      <img src="./images/two_again.png" alt="Мальчик и собака" class="header__main-illustration">
-      <div class="header__square-pic rotation"></div>
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
+    <header class="header" id="top">
+      <div class="shell">
+        <div class="header__bar">
+          <a class="header__brand" href="#top">Научиться учиться</a>
+          <nav class="header__nav" aria-label="Разделы сайта">
+            <a href="#techniques">Техники</a>
+            <a href="#principles">Принципы</a>
+            <a href="#resources">Ресурсы</a>
+          </nav>
+        </div>
+        <div class="header__hero">
+          <div class="header__intro">
+            <h1 class="header__title">Научиться <em>учиться</em></h1>
+            <p class="header__subtitle">Какие современные и эффективные подходы к обучению вы можете использовать в своей жизни?</p>
+            <a class="button" href="#techniques">Смотреть техники <span aria-hidden="true">↘</span></a>
+          </div>
+          <img src="./images/learning-hero.jpg" alt="" class="header__main-illustration" width="1200" height="800">
+        </div>
+      </div>
     </header>
-    <!-- Контент -->
-    <main class="content">
+    <main class="content" id="content" tabindex="-1">
       <!-- Секция description -->
       <section class="description">
         <div class="two-columns">
@@ -40,34 +50,29 @@
         </div>
       </section>
       <!-- Секция techniques -->
-      <section class="techniques">
+      <section class="techniques" id="techniques">
         <h2 class="section-title">Техники обучения</h2>
         <p class="section-subtitle">Пять практик от Барбары Оакли</p>
         <ul class="cards">
           <li class="cards__item">
-            <img src="./images/cards-attention.png" alt="Книга 101 эссе, которое изменит ваше мышление" class="cards__image">
             <h3 class="cards__title">Два вида внимания</h3>
             <p class="cards__description">Глубокие знания возникают, если чередовать сфокусированное и рассеянное
               мышление.</p>
           </li>
           <li class="cards__item">
-            <img src="./images/cards-recall.png" alt="Статуя мальчика" class="cards__image">
             <h3 class="cards__title">Recall</h3>
             <p class="cards__description">Вспоминайте изученное — это позволит соединить разрозненные порции памяти.</p>
           </li>
           <li class="cards__item">
-            <img src="./images/cards-interliving.png" alt="Большое помещение в котором много людей" class="cards__image">
             <h3 class="cards__title">Интерливинг</h3>
             <p class="cards__description">Изучайте несколько навыков одновременно, они обогащают друг друга.</p>
           </li>
           <li class="cards__item">
-            <img src="./images/cards-question.png" alt="Мужчина стоящий один в большм помещении" class="cards__image">
             <h3 class="cards__title">Вопросы</h3>
             <p class="cards__description">Слушая преподавателя, придумывайте хороший вопрос, который вас действительно
               волнует.</p>
           </li>
           <li class="cards__item">
-            <img src="./images/cards-competence.png" alt="Несколько книг на поднятой верх ладони" class="cards__image">
             <h3 class="cards__title">Иллюзия компетентности</h3>
             <p class="cards__description">Повторите про себя, запишите, расскажите другу: вам только кажется, что вы
               владеете новой темой.</p>
@@ -76,17 +81,17 @@
       </section>
       <!-- Секция video -->
       <section class="video">
-        <h2 class="section-title">Видео нa TED</h2>
+        <h2 class="section-title">Видео на TED</h2>
         <p class="section-subtitle">Для тех, кто любит прокрастинировать</p>
         <div class="video__iframes">
-          <iframe src="https://www.youtube.com/embed/arj7oStGLkU" allowfullscreen class="video__iframe"></iframe>
-          <iframe src="https://www.youtube.com/embed/5MgBikgcWnY" allowfullscreen class="video__iframe"></iframe>
+          <iframe src="https://www.youtube.com/embed/arj7oStGLkU" title="Тим Урбан о прокрастинации" loading="lazy" allowfullscreen class="video__iframe"></iframe>
+          <iframe src="https://www.youtube.com/embed/5MgBikgcWnY" title="Джош Кауфман о первых 20 часах обучения" loading="lazy" allowfullscreen class="video__iframe"></iframe>
         </div>
       </section>
       <!-- Секция oakley -->
       <section class="oakley">
         <div class="two-columns">
-          <h2 class="two-columns__brief">История Барбары Оакли.</h2>
+          <h2 class="two-columns__brief">История Барбары Оакли</h2>
           <p class="two-columns__main-text">С детства Барбаре не давалась математика. Она считала себя законченным
             гуманитарием, причём далеко не самым умным. В армии она изучала русский язык, чтобы получить надбавку, да так успешно, что
             её выдвинули в командиры. Но для продвижения по службе нужно было сдавать математику. И тогда Барбара придумала
@@ -97,10 +102,15 @@
       </section>
       <!-- Секция feynman -->
       <section class="feynman">
-        <h2 class="feynman__title">Метод Фейнмана</h2>
-        <p class="feynman__subtitle">Выучить и не забыть</p>
-        <a href="#" class="feynman__link">Подробнее &#8594;</a>
-        <img src="./images/feinman.png" alt="Фейнман" class="feynman__img">
+        <div class="feynman__content">
+          <h2 class="feynman__title">Метод Фейнмана</h2>
+          <p class="feynman__subtitle">Выучить и не забыть</p>
+          <details>
+            <summary>Как применить метод</summary>
+            <p>Объясните тему простыми словами, как если бы ваш собеседник услышал о ней впервые. Вернитесь к источникам там, где объяснение даётся с трудом, а затем попробуйте ещё раз.</p>
+          </details>
+        </div>
+        <img src="./images/feinman.png" alt="Ричард Фейнман" class="feynman__img" loading="lazy">
       </section>
       <!-- Секция digits -->
       <section class="digits">
@@ -124,8 +134,6 @@
             <h3 class="table__heading">500 триллионов</h3>
             <p class="table__text">Число ответственных за обучение нервных синапсов у взрослого человека</p>
           </li>
-        </ul>
-        <ul class="table">
           <li class="table__cell">
             <h3 class="table__heading">420 миллионов</h3>
             <p class="table__text">Число взрослых людей моложе 25 лет, не имеющих образования для трудоустройства</p>
@@ -156,96 +164,76 @@
           <p class="khan__quote-author">Джордж Лукас</p>
           <p class="khan__quote-author-subline">Кинорежиссер, продюсер</p>
           <div class="khan__book-container">
-            <img src="./images/khan-book.jpg" alt="Книга Салмана Хана. Весь мир школа" class="khan__book-pic">
-            <a href="#" class="khan__buy-link">Купить книгу &#8594;</a>
+            <img src="./images/khan-book.jpg" alt="Книга Салмана Хана. Весь мир школа" class="khan__book-pic" loading="lazy">
           </div>
         </div>
       </section>
       <!-- Секция kaufman -->
-      <section class="kaufman">
-        <div class="kaufman__triangle rotation"></div>
+      <section class="kaufman" id="principles">
         <h2 class="section-title section-title_theme_dark">Принципы обучения</h2>
         <p class="section-subtitle section-subtitle_theme_dark">от Джоша Кауфмана</p>
-        <ul class="table table_theme_dark">
+        <ol class="table table_theme_dark">
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">1</h3>
+            <span class="principle-number" aria-hidden="true">1</span>
             <p class="table__text table__text_theme_dark">Выберите привлекательный проект.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">2</h3>
+            <span class="principle-number" aria-hidden="true">2</span>
             <p class="table__text table__text_theme_dark">Сосредоточьтесь на каком-то одном навыке.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">3</h3>
+            <span class="principle-number" aria-hidden="true">3</span>
             <p class="table__text table__text_theme_dark">Определите целевой уровень мастерства.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">4</h3>
+            <span class="principle-number" aria-hidden="true">4</span>
             <p class="table__text table__text_theme_dark">Разбейте навык на элементы.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">5</h3>
+            <span class="principle-number" aria-hidden="true">5</span>
             <p class="table__text table__text_theme_dark">Приготовьте всё необходимое для занятий.</p>
           </li>
-        </ul>
-        <ul class="table table_theme_dark">
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">6</h3>
+            <span class="principle-number" aria-hidden="true">6</span>
             <p class="table__text table__text_theme_dark">Устраните препятствия для занятий.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">7</h3>
+            <span class="principle-number" aria-hidden="true">7</span>
             <p class="table__text table__text_theme_dark">Выделите специальное время для занятий.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">8</h3>
+            <span class="principle-number" aria-hidden="true">8</span>
             <p class="table__text table__text_theme_dark">Создайте быстрые петли обратной связи.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">9</h3>
+            <span class="principle-number" aria-hidden="true">9</span>
             <p class="table__text table__text_theme_dark">Занимайтесь по расписанию, короткими интенсивными интервалами.</p>
           </li>
           <li class="table__cell table__cell_theme_dark">
-            <h3 class="table__heading table__heading_theme_dark">10</h3>
+            <span class="principle-number" aria-hidden="true">10</span>
             <p class="table__text table__text_theme_dark">Уделяйте внимание количеству и скорости.</p>
           </li>
-        </ul>
+        </ol>
       </section>
       <!-- Секция resources -->
-      <section class="resources">
+      <section class="resources" id="resources">
         <h2 class="section-title">Полезные ресурсы</h2>
         <p class="section-subtitle">Больше материалов о техниках и лайфхаках обучения</p>
         <div class="resources__logo-zone">
-          <a href="#" class="resources__logo"><img src="./images/logo/resources-arzamas.svg" alt="Сайт Арзамас"></a>
-          <a href="#" class="resources__logo"><img src="./images/logo/resources-n1.svg" alt="Сайт Н + 1"></a>
-          <a href="#" class="resources__logo"><img src="./images/logo/resources-strelka.svg" alt="Сайт Стрелка"></a>
-          <a href="#" class="resources__logo"><img src="./images/logo/resources-polka.svg" alt="Сайт Полка"></a>
+          <a href="https://arzamas.academy/" class="resources__logo"><img src="./images/logo/resources-arzamas.svg" alt="Сайт Арзамас"></a>
+          <a href="https://nplus1.ru/" class="resources__logo"><img src="./images/logo/resources-n1.svg" alt="Сайт Н + 1"></a>
+          <a href="https://strelkamag.com/ru" class="resources__logo"><img src="./images/logo/resources-strelka.svg" alt="Сайт Стрелка"></a>
+          <a href="https://polka.academy/" class="resources__logo"><img src="./images/logo/resources-polka.svg" alt="Сайт Полка"></a>
         </div>
       </section>
     </main>
-    <!-- Футер -->
     <footer class="footer">
-      <div class="footer__columns">
-        <div class="footer__column footer__column_content_copyright">
-          <img src="./images/logo_white.svg" alt="Яндекс Практикум" class="logo logo_place_footer">
+      <div class="shell footer__columns">
+        <div>
+          <img src="./images/logo_white.svg" alt="Яндекс Практикум" class="logo">
           <p class="footer__author">&copy; Виктор Абанькин</p>
         </div>
-        <div class="footer__column footer__column_content_info">
-          <h2 class="footer__column-heading">О Практикуме</h2>
-          <nav class="footer__column-links">
-            <a href="#" class="footer__column-link">Главная</a>
-            <a href="#" class="footer__column-link">Концепция</a>
-            <a href="#" class="footer__column-link">Наставники</a>
-          </nav>
-        </div>
-        <div class="footer__column footer__column_content_social">
-          <h2 class="footer__column-heading">Соцсети</h2>
-          <nav class="footer__column-links">
-            <a href="#" class="footer__column-link"><img src="./images/facebook_white.svg" alt="" class="footer__social-icon">Facebook</a>
-            <a href="#" class="footer__column-link"><img src="./images/vk_white.svg" alt="" class="footer__social-icon">ВКонтакте</a>
-            <a href="#" class="footer__column-link"><img src="./images/instagram_white.svg" alt="" class="footer__social-icon">Instagram</a>
-          </nav>
-        </div>
+        <a href="#top">К началу страницы ↑</a>
       </div>
     </footer>
   </div>

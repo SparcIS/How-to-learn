@@ -1,164 +1,238 @@
 @import url('normalize.css');
 @import url('fonts.css');
-@import url('../blocks/page/page.css');
 
-/*Блок header*/
-@import url('../blocks/header/header.css');
-@import url('../blocks/logo/logo.css');
+:root {
+  color-scheme: light;
+  --ink: #162a23;
+  --muted: #485b51;
+  --forest: #102d24;
+  --paper: #f7f7ef;
+  --white: #fffefa;
+  --lime: #d5ff65;
+  --line: #d3ded2;
+  --measure: 75rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section-space: clamp(3.5rem, 8vw, 7rem);
+}
 
-/*Модификаторы logo*/
-@import url('../blocks/logo/_place/logo_place_header.css');
-@import url('../blocks/logo/_place/logo_place_footer.css');
+*, *::before, *::after { box-sizing: border-box; }
 
-/*Элементы header*/
-@import url('../blocks/header/__title/header__title.css');
-@import url('../blocks/header/__subtitle/header__subtitle.css');
-@import url('../blocks/header/__link/header__link.css');
-@import url('../blocks/header/__main-illustration/header__main-illustration.css');
-@import url('../blocks/header/__square-pic/header__square-pic.css');
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 Inter, Arial, sans-serif;
+}
 
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { line-height: 1.13; overflow-wrap: break-word; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .25em; }
 
-/*----------------------------------------------------------*/
-/*Блок content*/
-@import url('../blocks/content/content.css');
+:focus-visible {
+  outline: 3px solid #247d59;
+  outline-offset: 4px;
+}
 
+.shell, .content > section {
+  width: min(100% - 2 * var(--gutter), var(--measure));
+  margin-inline: auto;
+}
 
-/*----------------------------------------------------------*/
-/*Блок rotation*/
-@import url('../blocks/rotation/rotation.css');
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  left: var(--gutter);
+  padding: .6rem 1rem;
+  background: var(--lime);
+  color: var(--forest);
+  transform: translateY(calc(-100% - 1rem));
+}
 
+.skip-link:focus { transform: none; }
 
-/*----------------------------------------------------------*/
-/*Основной блок description*/
-@import url('../blocks/description/description.css');
+.header, .footer {
+  background: var(--forest);
+  color: var(--white);
+}
 
-/*Блок two-columns*/
-@import url('../blocks/two-columns/two-columns.css');
+.header :focus-visible, .footer :focus-visible { outline-color: var(--lime); }
 
-/*Элементы two-columns*/
-@import url('../blocks/two-columns/__brief/two-columns__brief.css');
-@import url('../blocks/two-columns/__main-text/two-columns__main-text.css');
-@import url('../blocks/two-columns/__paragraph/two-columns__paragraph.css');
-@import url('../blocks/two-columns/__span-accent/two-columns__span-accent.css');
+.header__bar, .header__nav, .footer__columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+}
 
+.header__bar, .footer__columns { justify-content: space-between; }
+.header__bar { padding-block: 1rem; border-bottom: 1px solid #547067; }
+.header__brand { font-weight: 700; text-decoration: none; }
+.header__nav a, .footer a { padding-block: .55rem; }
+.header__nav a { text-decoration: none; }
+.header__nav a:hover, .footer a:hover { color: var(--lime); }
 
-/*----------------------------------------------------------*/
-/*Основной блок techniques*/
-@import url('../blocks/techniques/techniques.css');
+.header__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
 
-/*Блок cards*/
-@import url('../blocks/cards/cards.css');
+.header__title {
+  margin-bottom: 1.3rem;
+  font-size: clamp(2.7rem, 6.6vw, 6.2rem);
+  line-height: .99;
+  letter-spacing: -.065em;
+}
 
-/*Элементы cards*/
-@import url('../blocks/cards/__item/cards__item.css');
-@import url('../blocks/cards/__image/cards__image.css');
-@import url('../blocks/cards/__title/cards__title.css');
-@import url('../blocks/cards/__description/cards__description.css');
+.header__title em {
+  display: block;
+  color: var(--lime);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.07em;
+}
 
-/*Блок section-subtitle*/
-@import url('../blocks/section-subtitle/section-subtitle.css');
-/*Модификатор блока theme*/
-@import url('../blocks/section-subtitle/_theme/section-subtitle_theme_dark.css');
+.header__subtitle {
+  max-width: 32ch;
+  color: #e1ece3;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+}
 
-/*Блок section-title*/
-@import url('../blocks/section-title/section-title.css');
-/*Модификатор блока theme*/
-@import url('../blocks/section-title/_theme/section-title_theme_dark.css');
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding: .8rem 1.2rem;
+  border-radius: 2rem;
+  background: var(--lime);
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+}
 
+.button:hover { background: #edffb0; }
 
-/*----------------------------------------------------------*/
-/*Блок video*/
-@import url('../blocks/video/video.css');
+.header__main-illustration {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  background: #254d38;
+}
 
-/*Элементы video*/
-@import url('../blocks/video/__iframe/video__iframe.css');
-@import url('../blocks/video/__iframes/video__iframes.css');
+.content { padding-block: var(--section-space); }
+.content > section + section { margin-top: var(--section-space); }
 
+.section-title, .feynman__title, .khan__title {
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  letter-spacing: -.045em;
+}
 
-/*----------------------------------------------------------*/
-/*Блок oakley*/
-@import url('../blocks/oakley/oakley.css');
+.section-subtitle {
+  margin-block: .55rem 1.7rem;
+  color: var(--muted);
+}
 
+.two-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.2rem clamp(1rem, 5vw, 5rem);
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+}
 
-/*----------------------------------------------------------*/
-/*Блок feynman*/
-@import url('../blocks/feynman/feynman.css');
+.two-columns__brief { font-size: clamp(1.5rem, 3vw, 2.4rem); }
+.two-columns__main-text { max-width: 68ch; }
+.two-columns__paragraph + .two-columns__paragraph { margin-top: .9rem; }
+.two-columns__span-accent { font-weight: 700; }
 
-/*Элементы feynman*/
-@import url('../blocks/feynman/__link/feynman__link.css');
-@import url('../blocks/feynman/__subtitle/feynman__subtitle.css');
-@import url('../blocks/feynman/__title/feynman__title.css');
-@import url('../blocks/feynman/__img/feynman__img.css');
+.cards, .table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: .9rem;
+  padding: 0;
+  list-style: none;
+}
 
+.cards__item, .table__cell, .resources__logo {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.3vw, 1.5rem);
+  background: var(--white);
+}
 
-/*----------------------------------------------------------*/
-/*Основной блок digits*/
-@import url('../blocks/digits/digits.css');
+.cards__item { border-top: .35rem solid #91bd91; }
+.cards__title, .table__heading { margin-bottom: .55rem; font-size: 1.2rem; }
+.cards__description, .table__text { color: var(--muted); }
+.table__text + .table__text { margin-top: .5rem; font-size: .875rem; }
 
-/*Блок table*/
-@import url('../blocks/table/table.css');
-/*Модификатор блока theme*/
-@import url('../blocks/table/_theme/table_theme_dark.css');
+.video__iframes, .feynman, .khan__container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
 
-/*Элемент table*/
-@import url('../blocks/table/__cell/table__cell.css');
-/*Модификатор элемента theme*/
-@import url('../blocks/table/__cell/_theme/table__cell_theme_dark.css');
+.video__iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--forest);
+}
 
-@import url('../blocks/table/__heading/table__heading.css');
-/*Модификатор элемента theme*/
-@import url('../blocks/table/__heading/_theme/table__heading_theme_dark.css');
+.feynman, .khan, .kaufman {
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+  border-radius: 1.25rem;
+}
 
-@import url('../blocks/table/__text/table__text.css');
-/*Модификатор элемента theme*/
-@import url('../blocks/table/__text/_theme/table__text_theme_dark.css');
+.feynman {
+  align-items: center;
+  background: #e2eddc;
+}
 
+.feynman__subtitle { margin-block: .65rem 1rem; }
+.feynman__img { width: min(100%, 24rem); justify-self: center; }
+.feynman summary { cursor: pointer; font-weight: 700; }
+.feynman details p { margin-top: .55rem; max-width: 52ch; }
 
-/*----------------------------------------------------------*/
-/*Блок kaufman*/
-@import url('../blocks/kaufman/kaufman.css');
+.khan { background: #eeeadb; }
+.khan__container { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.khan__container > :not(.khan__book-container) { grid-column: 1; }
+.khan__book-container { grid-area: 1 / 2 / span 5; align-self: center; justify-self: center; }
+.khan__book-pic { width: min(100%, 14rem); height: auto; border-radius: .4rem; }
+.khan__quote { max-width: 62ch; }
+.khan__quote-author { font-weight: 700; }
 
-/*Элемент kaufman*/
-@import url('../blocks/kaufman/__triangle/kaufman__triangle.css');
+.kaufman { background: var(--forest); color: var(--white); }
+.section-subtitle_theme_dark, .table__text_theme_dark { color: #e1ece3; }
+.table__cell_theme_dark { background: #1a3b30; border-color: #547067; }
+.principle-number { display: block; margin-bottom: .45rem; color: var(--lime); font-weight: 700; }
 
+.resources__logo-zone {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .9rem;
+}
 
-/*----------------------------------------------------------*/
-/*Блок khan*/
-@import url('../blocks/khan/khan.css');
+.resources__logo { display: grid; place-items: center; min-height: 5rem; }
+.resources__logo img { width: 9rem; height: 2rem; object-fit: contain; }
+.resources__logo:hover { border-color: #247d59; background: #e8f2e5; }
 
-/*Элементы khan*/
-@import url('../blocks/khan/__author/khan__author.css');
-@import url('../blocks/khan/__book-container/khan__book-container.css');
-@import url('../blocks/khan/__book-pic/khan__book-pic.css');
-@import url('../blocks/khan/__buy-link/khan__buy-link.css');
-@import url('../blocks/khan/__container/khan__container.css');
-@import url('../blocks/khan/__quote/khan__quote.css');
-@import url('../blocks/khan/__quote-author/khan__quote-author.css');
-@import url('../blocks/khan/__quote-author-subline/khan__quote-author-subline.css');
-@import url('../blocks/khan/__title/khan__title.css');
+.footer__columns { padding-block: 2rem; }
+.footer .logo { width: 9rem; }
+.footer__author { margin-top: .7rem; color: #e1ece3; }
 
+@media (max-width: 47rem) {
+  .header__hero, .two-columns, .video__iframes, .feynman, .khan__container {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-/*----------------------------------------------------------*/
-/*Блок resources*/
-@import url('../blocks/resources/resources.css');
-
-/*Элементы resources*/
-@import url('../blocks/resources/__logo/resources__logo.css');
-@import url('../blocks/resources/__logo-zone/resources__logo-zone.css');
-
-/*----------------------------------------------------------*/
-/*Основной блок footer*/
-@import url('../blocks/footer/footer.css');
-
-/*Элементы footer*/
-@import url('../blocks/footer/__author/footer__author.css');
-@import url('../blocks/footer/__column-heading/footer__column-heading.css');
-@import url('../blocks/footer/__column-links/footer__column-links.css');
-@import url('../blocks/footer/__social-icon/footer__social-icon.css');
-@import url('../blocks/footer/__column-link/footer__column-link.css');
-@import url('../blocks/footer/__columns/footer__columns.css');
-/*Модификатор элементов content*/
-@import url('../blocks/footer/__column/_content/footer__column_content_copyright.css');
-@import url('../blocks/footer/__column/_content/footer__column_content_info.css');
-@import url('../blocks/footer/__column/_content/footer__column_content_social.css');
-@import url('../blocks/footer/__column/footer__column.css');
+  .header__title { font-size: clamp(2.7rem, 11vw, 5rem); }
+  .khan__book-container { grid-area: auto; justify-self: start; }
+}
