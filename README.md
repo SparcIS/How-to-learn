@@ -4,4 +4,6 @@
 
 Сайт написан на HTML и CSS. Для локального просмотра запустите `python3 -m http.server 8000` из корня проекта и откройте `http://localhost:8000/`.
 
+[Посмотреть сайт](https://sparcis.github.io/How-to-learn/)
+
 Фото первого экрана — [Ann poan, Pexels](https://www.pexels.com/photo/opened-notebook-with-pencil-and-paintbrush-5797912/).
